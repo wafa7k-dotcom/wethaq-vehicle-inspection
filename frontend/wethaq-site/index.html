@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وِثاق | Wethaq — منصة B2B لفحص المركبات بالذكاء الاصطناعي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230F3D2E'/%3E%3Cpath d='M20 33l8 8 16-18' stroke='%23C99A46' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="login-screen">
+  <div class="login-brand">
+    <div class="brand-top">
+      <span class="seal">
+        <svg width="42" height="42" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0F3D2E" stroke="#C99A46" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="32" cy="32" r="23" fill="none" stroke="#C99A46" stroke-width="1.2"/><path d="M20 33l8 8 16-18" stroke="#C99A46" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div class="brand-word">وِثاق<small>WETHAQ · VEHICLE INSPECTION</small></div>
+    </div>
+
+    <div class="brand-hero">
+      <div class="eyebrow" style="color:var(--gold-300);margin-bottom:16px;">منصة B2B لفحص المركبات بالذكاء الاصطناعي</div>
+      <h1>فحص أسرع… <em>وتقرير أوضح</em> لقرار أكثر ثقة</h1>
+      <p>وِثاق منصة B2B مساعدة لشركات فحص المركبات؛ تكتشف الأضرار الخارجية تلقائيًا، تقدّر تكلفة الإصلاح، وتصدر تقريرًا يراجعه الفاحص ويعتمده المشرف.</p>
+    </div>
+
+    <div class="brand-feats">
+      <div class="brand-feat"><span class="dot">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7l1.6-3h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+      </span> تصوير حي موجّه يتحقق من الزاوية والوضوح قبل القبول</div>
+      <div class="brand-feat"><span class="dot">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.8-3 8.3-7 9.5-4-1.2-7-4.7-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </span> تحليل أضرار بالذكاء الاصطناعي مع درجة ثقة لكل نتيجة</div>
+      <div class="brand-feat"><span class="dot">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h5"/></svg>
+      </span> تقرير فحص رقمي موثّق مع بصمة رقمية للصور</div>
+    </div>
+
+    <div class="brand-foot">© 2026 وِثاق — نسخة تجريبية موجهة لمراكز فحص المركبات</div>
+  </div>
+
+  <div class="login-form-wrap">
+    <form class="login-form" id="login-form">
+      <h2>تسجيل الدخول</h2>
+      <p class="sub">مرحبًا بعودتك، سجّلي الدخول بحساب الموظف</p>
+
+      <p class="role-hint">الدور والصلاحيات تُحدد تلقائيًا من حساب الموظف في قاعدة البيانات.</p>
+
+      <div class="field">
+        <label for="login-email">البريد الإلكتروني</label>
+        <input id="login-email" type="email" placeholder="you@wethaq.sa" required>
+      </div>
+      <div class="field">
+        <label for="login-pass">كلمة المرور</label>
+        <input id="login-pass" type="password" placeholder="••••••••" required>
+      </div>
+      <div class="field-row">
+        <label class="check-row"><input type="checkbox" checked> تذكرني</label>
+        <a href="#" class="forgot" id="forgot-password-link">نسيت كلمة المرور؟</a>
+      </div>
+      <button type="submit" class="btn btn-primary">دخول إلى المنصة</button>
+
+      <p class="login-note">نسخة تجريبية مخصصة لشركات فحص المركبات؛ نتائج الذكاء الاصطناعي والتكلفة لا تعتمد إلا بعد مراجعة المختص.</p>
+    </form>
+  </div>
+</div>
+
+<div id="forgot-modal" class="hidden" style="position:fixed;inset:0;z-index:9999;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border-radius:18px;padding:24px;width:min(440px,100%);box-shadow:0 20px 60px #0003;">
+    <h3 style="margin:0 0 8px;">استعادة كلمة المرور</h3>
+    <p style="color:#667085;font-size:13px;line-height:1.8;">أدخلي البريد المسجل لاستلام رمز الاستعادة عبر قناة الاستعادة المعتمدة. في بيئة التطوير يمكن للمسؤول تفعيل وضع الاختبار صراحة.</p>
+    <div class="field"><label>البريد الإلكتروني</label><input id="forgot-email" type="email" placeholder="name@company.sa"></div>
+    <div id="reset-step" class="hidden">
+      <div class="field"><label>رمز الاستعادة</label><input id="reset-code" inputmode="numeric" placeholder="000000"></div>
+      <div class="field"><label>كلمة المرور الجديدة</label><input id="reset-new-pass" type="password" placeholder="8 أحرف على الأقل"></div>
+    </div>
+    <p id="forgot-msg" style="font-size:13px;color:#0F3D2E;"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+      <button type="button" class="btn btn-outline" id="forgot-close">إلغاء</button>
+      <button type="button" class="btn btn-primary" id="forgot-send">إرسال الرمز</button>
+      <button type="button" class="btn btn-primary hidden" id="forgot-reset">تعيين كلمة المرور</button>
+    </div>
+  </div>
+</div>
+<div class="overlay-dim" id="overlay"></div>
+<div id="app-shell" class="hidden">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <span class="seal"><svg width="34" height="34" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0F3D2E" stroke="#C99A46" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M20 33l8 8 16-18" stroke="#C99A46" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="brand-word">وِثاق<small>WETHAQ</small></div>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="sb-section">عام</div>
+      <a class="sb-link active" data-view="dashboard" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.5"/></svg>
+        لوحة التحكم
+      </a>
+      <a class="sb-link" data-view="assets" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16l1.5-5.5A2 2 0 0 1 7.4 9h9.2a2 2 0 0 1 1.9 1.5L20 16"/><rect x="3" y="16" width="18" height="4" rx="1.3"/><circle cx="7.5" cy="20.2" r="1.4"/><circle cx="16.5" cy="20.2" r="1.4"/></svg>
+        المركبات <span class="badge-count" id="assets-count">0</span>
+      </a>
+      <div class="sb-section">سير المعاينة</div>
+      <a class="sb-link" data-view="register" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+        تسجيل مركبة جديدة
+      </a>
+      <a class="sb-link" data-view="capture" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7l1.6-3h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+        التصوير الموجّه
+      </a>
+      <a class="sb-link" data-view="report" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h5"/></svg>
+        تقرير فحص المركبة
+      </a>
+      <a class="sb-link" data-view="compare" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="8" height="16" rx="1.6"/><rect x="13" y="4" width="8" height="16" rx="1.6"/></svg>
+        مقارنة الحالة
+      </a>
+      <a class="sb-link" data-view="review" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.8-3 8.3-7 9.5-4-1.2-7-4.7-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        اعتماد المعاين
+      </a>
+      <div class="sb-section">النظام</div>
+      <a class="sb-link supervisor-only" data-view="users" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        إدارة المستخدمين
+      </a>
+      <a class="sb-link supervisor-only" data-view="pricing" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/><circle cx="17" cy="16" r="2.2"/></svg>
+        كتالوج أسعار الإصلاح
+      </a>
+      <a class="sb-link" data-view="settings" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.7 7.7 0 0 0 0-3l2-1.4-2-3.4-2.3.8a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.5 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-.8-2 3.4 2 1.4a7.7 7.7 0 0 0 0 3l-2 1.4 2 3.4 2.3-.8c.77.66 1.65 1.17 2.6 1.5l.5 2.5h4l.5-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3.8 2-3.4-2-1.4z"/></svg>
+        الهوية والإعدادات
+      </a>
+    </nav>
+
+    <div class="sb-foot">
+      <div class="sb-proto">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C99A46" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>نسخة B2B تجريبية — التحليل والتكلفة يحتاجان معايرة ببيانات شركة الفحص قبل الاعتماد التجاري.</span>
+      </div>
+      <div class="sb-user">
+        <div class="avatar" id="sb-user-avatar">م</div>
+        <div class="sb-user-info"><b id="sb-user-name">معاين</b><span id="sb-user-role"></span></div>
+        <button class="icon-btn" id="logout-btn" title="تسجيل الخروج">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="icon-btn hamburger" id="hamburger-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="topbar-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" placeholder="ابحث برقم اللوحة أو رقم الهيكل…">
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="pill pill-ok" id="topbar-status-pill">● نظام الفحص متصل</span>
+        <div class="bell-wrap"><button class="icon-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M9.5 20a2.5 2.5 0 0 0 5 0"/></svg></button><span class="bell-dot"></span></div>
+        <div class="avatar" id="topbar-avatar" style="width:32px;height:32px;font-size:12px;">م</div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <section class="view active" id="view-dashboard">
+        <div class="page-head">
+          <div>
+            <div class="page-title-row"><h1>لوحة التحكم</h1></div>
+            <p>نظرة عامة على فحوصات المركبات، مراجعة النتائج، الاعتماد، وتقديرات الإصلاح.</p>
+          </div>
+          <button class="btn btn-primary role-restricted" onclick="Wethaq.go('register')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            تسجيل مركبة جديدة
+          </button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="card stat-card">
+            <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16l1.5-5.5A2 2 0 0 1 7.4 9h9.2a2 2 0 0 1 1.9 1.5L20 16"/><rect x="3" y="16" width="18" height="4" rx="1.3"/></svg></div>
+            <b>—</b><span class="lbl">إجمالي الفحوصات</span>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.8-3 8.3-7 9.5-4-1.2-7-4.7-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <b>—</b><span class="lbl">مكتمل ومعتمد</span>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+            <b>—</b><span class="lbl">متوسط جودة الصور</span>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.6 18a2 2 0 0 0 1.8 3h15.2a2 2 0 0 0 1.8-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+            <b>—</b><span class="lbl">قيد المراجعة</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card panel">
+            <div class="panel-head"><h3>أحدث المركبات المفحوصة</h3><a href="#" onclick="Wethaq.go('assets');return false;" style="font-size:13px;color:var(--green-700);font-weight:700;">عرض الكل ←</a></div>
+            <div class="table-scroll"><table>
+              <thead><tr><th>المركبة</th><th>اللوحة</th><th>الحالة</th><th>الموثوقية</th><th>درجة الحالة</th></tr></thead>
+              <tbody id="dash-assets-body"></tbody>
+            </table></div>
+          </div>
+
+          <div class="card checklist-side">
+            <div class="panel-head" style="margin-bottom:6px;"><h3>رحلة المعاينة</h3></div>
+            <div class="item"><div class="num">١</div><div class="txt"><b>تسجيل المركبة</b><span>بيانات المركبة ورقم أصل تلقائي</span></div></div>
+            <div class="item"><div class="num">٢</div><div class="txt"><b>تصوير حي موجّه</b><span>يتحقق من اكتمال الزوايا والوضوح</span></div></div>
+            <div class="item"><div class="num">٣</div><div class="txt"><b>تحليل الأضرار بالذكاء الاصطناعي</b><span>نتائج منظّمة مع درجة ثقة</span></div></div>
+            <div class="item"><div class="num">٤</div><div class="txt"><b>إصدار تقرير الفحص</b><span>نتائج الأضرار والتكلفة والحالة مع بصمة رقمية</span></div></div>
+            <div class="item"><div class="num">٥</div><div class="txt"><b>اعتماد المعاين البشري</b><span>لا يصدر تقرير نهائي دونه</span></div></div>
+            <div class="item"><div class="num">٦</div><div class="txt"><b>مقارنة عند التسليم</b><span>كشف أي ضرر جديد قبل التسليم</span></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-assets">
+        <div class="page-head">
+          <div><div class="page-title-row"><h1>المركبات</h1></div><p>كل المركبات المسجّلة لدى شركة الفحص وآخر حالة فحص لها.</p></div>
+          <button class="btn btn-primary role-restricted" onclick="Wethaq.go('register')">+ تسجيل أصل جديد</button>
+        </div>
+        <div class="card panel">
+          <div class="table-scroll"><table>
+            <thead><tr><th>المركبة</th><th>اللوحة</th><th>العداد</th><th>الحالة</th><th>الموثوقية</th><th>درجة الحالة</th><th></th></tr></thead>
+            <tbody id="assets-full-body"></tbody>
+          </table></div>
+        </div>
+      </section>
+      <section class="view" id="view-register">
+        <div class="page-head"><div><div class="page-title-row"><h1>تسجيل مركبة جديدة</h1></div><p>أدخلي بيانات المركبة الأساسية؛ ينشئ وِثاق معرّف المركبة تلقائيًا، وإذا كان VIN مسجلًا مسبقًا يعيد استخدام نفس السجل ويبدأ فحصًا جديدًا.</p></div></div>
+        <div class="card form-card">
+          <div class="quality-feedback ok" style="margin-bottom:18px;">معرّف المركبة الداخلي يُنشأ تلقائيًا بصيغة WTH-الفرع-السنة-الرقم ولا يحتاج إدخالًا يدويًا.</div>
+          <div class="form-grid">
+            <div class="field"><label>الشركة المصنّعة</label><input id="reg-manufacturer" placeholder="مثال: Toyota"></div>
+            <div class="field"><label>الموديل</label><input id="reg-model" placeholder="مثال: Camry"></div>
+            <div class="field"><label>سنة الصنع</label><input id="reg-year" placeholder="مثال: 2022"></div>
+            <div class="field"><label>رقم اللوحة</label><input id="reg-plate" placeholder="مثال: أ ب ج 1234"></div>
+            <div class="field"><label>رقم الهيكل (VIN)</label><input id="reg-vin" placeholder="JTDXXXXXXXXXXXXXX"></div>
+            <div class="field"><label>قراءة العداد (كم)</label><input id="reg-odometer" placeholder="مثال: 82,410"></div>
+            <div class="field full"><label>ملاحظات المعاين (اختياري)</label><input id="reg-notes" placeholder="أي ملاحظات إضافية قبل التصوير"></div>
+          </div>
+          <p id="reg-error" class="form-error hidden"></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="reg-submit-btn" onclick="Wethaq.registerAsset()">
+              متابعة إلى التصوير الموجّه
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 6l-6 6 6 6"/></svg>
+            </button>
+            <button type="button" class="btn btn-ghost">حفظ كمسودة</button>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-capture">
+        <input type="hidden" id="capture-asset-id">
+        <input type="hidden" id="capture-session-id">
+        <div class="page-head"><div><div class="page-title-row"><h1>التصوير الحي الموجّه</h1></div><p>يوجّه النظام المعاين لتصوير زوايا محددة، ويتحقق من اكتمال الصور ووضوحها قبل قبولها.</p></div></div>
+
+        <div class="capture-layout">
+          <div class="card" style="padding:20px;">
+
+            <div class="capture-mode-toggle">
+              <button type="button" class="mode-btn active" data-mode="camera" onclick="Wethaq.setCaptureMode('camera')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7l1.6-3h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+                تصوير مباشر
+              </button>
+              <button type="button" class="mode-btn" data-mode="upload" onclick="Wethaq.setCaptureMode('upload')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+                رفع من الاستوديو
+              </button>
+            </div>
+
+            <div id="capture-camera-block">
+              <div class="cam-mock">
+                <video id="cam-video" autoplay playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;"></video>
+                <canvas id="cam-canvas" class="hidden"></canvas>
+                <div class="grid-lines"></div>
+                <div class="cam-corners"><span></span><span></span><span></span><span></span></div>
+                <div class="flash" id="cam-flash"></div>
+                <div class="frame-hint" id="cam-frame-hint">
+                  <svg class="car-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" opacity="0.85"><path d="M4 16l1.5-5.5A2 2 0 0 1 7.4 9h9.2a2 2 0 0 1 1.9 1.5L20 16"/><rect x="3" y="16" width="18" height="4" rx="1.3"/><circle cx="7.5" cy="20.2" r="1.4"/><circle cx="16.5" cy="20.2" r="1.4"/></svg>
+                  <h4 id="cam-title">صوّري الجانب الأيسر</h4>
+                  <p id="cam-sub">مع إظهار البابين كاملين داخل الإطار، بإضاءة واضحة وبدون انعكاس قوي.</p>
+                </div>
+              </div>
+              <div class="cam-controls">
+                <button class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M8 7l1-3h6l1 3"/><rect x="4" y="7" width="16" height="13" rx="2"/><circle cx="12" cy="13.5" r="3"/></svg></button>
+                <button class="shutter" id="shutter-btn" title="التقاط الصورة"></button>
+                <button class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+              </div>
+              <div id="cam-quality-feedback"></div>
+            </div>
+
+            <div id="capture-upload-block" class="hidden">
+              <div class="upload-zone" id="upload-zone">
+                <input type="file" id="upload-input" accept="image/*" multiple hidden>
+                <div class="up-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+                </div>
+                <h4>اسحبي الصور هنا أو اضغطي للاختيار</h4>
+                <p>يمكنك رفع أكثر من صورة دفعة واحدة من الاستوديو أو الجهاز، وستُرتَّب تلقائيًا على الزوايا الناقصة.</p>
+                <button type="button" class="btn btn-outline btn-sm">اختيار من الجهاز</button>
+                <div class="upload-preview" id="upload-preview"></div>
+              </div>
+              <div id="upload-quality-feedback"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="padding:18px;margin-bottom:14px;">
+              <div class="progress-wrap">
+                <div class="top"><span>اكتمال الزوايا المطلوبة</span><span id="capture-progress-txt" class="mono">0 / 7</span></div>
+                <div class="progress-bar"><i id="capture-progress-bar" style="width:0%"></i></div>
+              </div>
+              <div class="angle-grid" id="angle-grid"></div>
+              <div id="active-photo-quality" class="active-photo-quality hidden"></div>
+            </div>
+            <div class="card quality-criteria-card" style="padding:18px;margin-bottom:14px;">
+              <div class="quality-criteria-head">
+                <div>
+                  <b>كيف يقيس النظام جودة الصور؟</b>
+                  <p>يجب أن تنجح الصورة في جميع المعايير قبل اعتماد الزاوية.</p>
+                </div>
+              </div>
+              <div id="quality-criteria-list" class="quality-criteria-list">جارٍ تحميل معايير الجودة...</div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" id="capture-continue" disabled onclick="Wethaq.runAnalysis()">
+              يكتمل التحليل تلقائيًا بعد رفع الصور
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-report">
+        <input type="hidden" id="report-session-id">
+        <div class="page-head report-page-head">
+          <div>
+            <div class="page-title-row"><h1>تقرير فحص المركبة</h1><span id="report-draft-pill" class="pill pill-warn">مسودة</span></div>
+            <p>تقرير B2B مختصر أولًا ثم التفاصيل: حالة المركبة، الأضرار المرئية، مراجعة الفاحص، تقدير الإصلاح، وسجل الاعتماد.</p>
+          </div>
+          <div class="report-actions">
+            <button class="btn btn-outline btn-sm" onclick="Wethaq.printReport()">طباعة</button>
+            <button class="btn btn-outline btn-sm" onclick="Wethaq.copyVerificationLink()">نسخ رابط التحقق</button>
+            <button class="btn btn-primary btn-sm" onclick="Wethaq.downloadReportPdf()">تحميل PDF</button>
+          </div>
+        </div>
+
+        <div class="report-head report-hero">
+          <div class="ph-left">
+            <div class="eyebrow">WETHAQ · AI-ASSISTED VEHICLE INSPECTION</div>
+            <h2 id="ph-asset-name">—</h2>
+            <div class="ph-meta">
+              <div><span>رقم التقرير</span><b id="ph-report-number">—</b></div>
+              <div><span>معرّف المركبة</span><b id="ph-asset-number">—</b></div>
+              <div><span>رقم اللوحة</span><b id="ph-plate">—</b></div>
+              <div><span>الموديل/السنة</span><b id="ph-year">—</b></div>
+              <div><span>رقم الهيكل VIN</span><b id="ph-vin">—</b></div>
+              <div><span>قراءة العداد</span><b id="ph-odometer">—</b></div>
+              <div><span>نوع المعاينة</span><b id="ph-inspection-type">—</b></div>
+              <div><span>حالة السجل</span><b id="ph-status">—</b></div>
+            </div>
+          </div>
+          <div class="ph-right">
+            <span class="lbl">موثوقية المعاينة</span>
+            <span class="seal seal-pop">
+              <svg width="92" height="92" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="46" fill="#0F3D2E" stroke="#C99A46" stroke-width="1.5" stroke-dasharray="2.6 4"/>
+                <circle cx="50" cy="50" r="37" fill="none" stroke="#C99A46" stroke-width="1"/>
+                <text id="ph-reliability-text" x="50" y="47" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="22" font-weight="600">—</text>
+                <text x="50" y="63" text-anchor="middle" fill="#C99A46" font-family="IBM Plex Mono" font-size="9">RELIABILITY</text>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="report-executive-grid">
+          <div class="card executive-decision" id="executive-decision-card">
+            <div class="executive-kicker">الخلاصة التشغيلية</div>
+            <div class="executive-decision-row">
+              <div><h3 id="ph-decision-label">—</h3><p id="ph-decision-note">—</p></div>
+              <span id="ph-decision-pill" class="decision-badge tone-muted">مسودة</span>
+            </div>
+            <div class="human-note"><b>مهم:</b> هذه الخلاصة تساعد مركز الفحص على ترتيب المراجعة، وليست قرار شراء أو بيع آليًا.</div>
+          </div>
+          <div class="card executive-metric"><span>الأضرار المرصودة</span><b id="ph-damage-count">0</b><small id="ph-damage-severity-summary">لا أضرار</small></div>
+          <div class="card executive-metric"><span>تمت مراجعتها</span><b id="ph-reviewed-count">0 / 0</b><small id="ph-review-progress-text">بانتظار المراجعة</small></div>
+          <div class="card executive-metric executive-cost"><span>تقدير الإصلاح</span><b id="ph-repair-total-top">—</b><small>ر.س · تقدير مرجعي</small></div>
+        </div>
+
+        <div class="report-body report-body-v2">
+          <div class="side-stack">
+            <div class="score-row">
+              <div class="card score-card">
+                <div class="ring"><svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" stroke="#E2E8E4" stroke-width="7" fill="none"/></svg><div class="ring-txt" id="ph-score-grade">—</div></div>
+                <div><div class="label">درجة الحالة الخارجية</div><div class="num" id="ph-score-num">—</div></div>
+              </div>
+              <div class="card score-card">
+                <div class="ring"><svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" stroke="#E2E8E4" stroke-width="7" fill="none"/></svg><div class="ring-txt" id="ph-reliability-grade">—</div></div>
+                <div><div class="label">مؤشر موثوقية المعاينة</div><div class="num" id="ph-reliability-num">—</div></div>
+              </div>
+            </div>
+
+            <div class="card report-section-card">
+              <div class="panel-head"><div><span class="section-index">01</span><h3>صور الفحص وتحديد مواضع الضرر</h3></div><span class="pill pill-muted">AI + مراجعة بشرية</span></div>
+              <p class="section-helper">تظهر حدود الضرر فوق الصورة عندما يكون نموذج الكشف قد أعاد Bounding Box.</p>
+              <div class="report-photo-gallery" id="report-photos"></div>
+            </div>
+
+            <div class="card report-section-card">
+              <div class="panel-head"><div><span class="section-index">02</span><h3>الأضرار المكتشفة</h3></div><span id="damage-table-count" class="pill pill-muted">0 كشف</span></div>
+              <div class="damage-table-wrap">
+                <table class="damage-report-table">
+                  <thead><tr><th>الموضع</th><th>الضرر</th><th>الشدة</th><th>ثقة AI</th><th>حالة المراجعة</th><th>الإصلاح المقترح</th><th>التكلفة</th></tr></thead>
+                  <tbody id="damage-report-tbody"><tr><td colspan="7" class="empty-cell">لا توجد نتائج تحليل بعد.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card report-section-card repair-section">
+              <div class="panel-head"><div><span class="section-index">03</span><h3>تقدير تكلفة الإصلاح</h3></div><span class="pill pill-ok">مرجعي + مراجعة بشرية</span></div>
+              <div class="repair-total-row"><div><span>النطاق الإجمالي المتوقع</span><b id="ph-repair-total">—</b></div><strong>ريال سعودي</strong></div>
+              <p id="ph-repair-note" class="section-helper">يخضع لمراجعة الفاحص والكشف المباشر.</p>
+            </div>
+          </div>
+
+          <div class="side-stack report-sidebar-stack">
+            <div class="card audit-card">
+              <div class="panel-head"><h3>حالة التقرير</h3><span id="approval-status-chip" class="pill pill-warn">مسودة</span></div>
+              <div class="audit-step"><i class="done"></i><div><b>تم تسجيل المركبة</b><span id="audit-created-at">—</span></div></div>
+              <div class="audit-step"><i id="audit-analysis-dot"></i><div><b>تحليل الذكاء الاصطناعي</b><span id="audit-analyzed-at">—</span></div></div>
+              <div class="audit-step"><i id="audit-review-dot"></i><div><b>مراجعة الفاحص</b><span id="audit-review-status">—</span></div></div>
+              <div class="audit-step"><i id="audit-approval-dot"></i><div><b>اعتماد المشرف</b><span id="audit-approved-at">—</span></div></div>
+            </div>
+
+            <div class="card fingerprint-box">
+              <h3>التوثيق</h3>
+              <div class="fp-row"><span>بصمة الصور SHA-256</span><b id="ph-fp-sha">—</b></div>
+              <div class="fp-row"><span>وقت المعاينة</span><b id="ph-fp-time">—</b></div>
+              <div class="fp-row"><span>الموقع التقريبي</span><b id="ph-fp-location">—</b></div>
+              <div class="fp-row"><span>الفاحص</span><b id="ph-fp-inspector">—</b></div>
+              <div class="fp-row"><span>الاعتماد</span><b id="ph-fp-approval">—</b></div>
+            </div>
+
+            <div class="card qr-box qr-box-v2">
+              <h3>التحقق من التقرير</h3>
+              <img id="report-qr-image" class="report-qr-image" alt="رمز التحقق QR">
+              <p>رمز تحقق مرتبط بجلسة الفحص الحالية.</p>
+            </div>
+
+            <details class="card technical-details">
+              <summary>تفاصيل الدرجة الفنية</summary>
+              <div class="technical-inner">
+                <code id="ph-formula-equation">الدرجة = 100 − مجموع(وزن الضرر × شدة الضرر)</code>
+                <div class="formula-list" id="formula-list"><div class="total"><span>الدرجة النهائية</span><b id="ph-formula-total">— / 100</b></div></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-compare">
+        <input type="hidden" id="compare-asset-id">
+        <div class="page-head"><div><div class="page-title-row"><h1>مقارنة حالة المركبة بين فحصين</h1></div><p>مقارنة آلية بين صور فحص سابق وفحص حالي لتحديد أي تغيّر أو ضرر جديد.</p></div></div>
+
+        <div class="card compare-wrap">
+          <div class="compare-frame" id="compare-frame">
+            <div class="compare-img before" id="compare-before">
+              <span class="compare-tag">الفحص السابق</span>
+              <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#1F6E4A" stroke-width="1.1" opacity=".55"><path d="M4 16l1.5-5.5A2 2 0 0 1 7.4 9h9.2a2 2 0 0 1 1.9 1.5L20 16"/><rect x="3" y="16" width="18" height="4" rx="1.3"/><circle cx="7.5" cy="20.2" r="1.4"/><circle cx="16.5" cy="20.2" r="1.4"/></svg>
+            </div>
+            <div class="compare-img after compare-clip" id="compare-after">
+              <span class="compare-tag">عند التسليم</span>
+              <div class="diff-mark" id="compare-diff-mark"></div>
+              <div class="diff-label" id="compare-diff-label">فرق محتمل — يحتاج مراجعة</div>
+            </div>
+            <div class="compare-handle" id="compare-handle"></div>
+          </div>
+          <input type="range" class="compare-slider" id="compare-slider" min="0" max="100" value="50">
+          <div class="compare-legend">
+            <span><i class="legend-dot" style="background:var(--green-500)"></i> الحالة عند المعاينة الأولى</span>
+            <span><i class="legend-dot" style="background:var(--danger)"></i> فرق جديد يحتاج مراجعة بشرية</span>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top:18px;">
+          <div class="card panel">
+            <div class="panel-head"><h3>نتيجة المقارنة الآلية</h3></div>
+            <div class="table-scroll"><table>
+              <thead><tr><th>الموضع</th><th>حالة المعاينة</th><th>حالة التسليم</th><th>النتيجة</th></tr></thead>
+              <tbody id="compare-table-body">
+                <tr><td colspan="4" style="text-align:center;color:var(--muted);">لا توجد بيانات مقارنة بعد</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div class="card checklist-side">
+            <div class="panel-head" style="margin-bottom:6px;"><h3>الإجراء المقترح</h3></div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.9;padding:4px 0 14px;" id="compare-suggested-action">تظهر هنا توصية النظام بعد ربط نتائج المقارنة الفعلية.</p>
+            <button class="btn btn-gold role-restricted" style="width:100%;" onclick="Wethaq.go('review')">تحويل إلى مراجعة الفاحص</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-review">
+        <input type="hidden" id="review-session-id">
+        <div class="page-head"><div><div class="page-title-row"><h1>مراجعة الفاحص واعتماد المشرف</h1></div><p>يؤكد الفاحص أو يعدّل نتائج الذكاء الاصطناعي وتقديرات الإصلاح، ثم يعتمد المشرف التقرير النهائي قبل إصداره للعميل.</p></div></div>
+
+        <p class="role-note" id="review-role-note"></p>
+
+        <div id="review-list">
+          <p style="font-size:13px;color:var(--muted);">لا توجد كشوفات بحاجة مراجعة بعد — حلّلي جلسة معاينة أولًا.</p>
+        </div>
+
+        <div class="final-approve-bar">
+          <div class="info">راجعتِ <b id="review-count">0</b> من <b id="review-total">0</b> نتائج — الاعتماد النهائي يتطلب مراجعة الكل.</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline supervisor-only" id="reject-btn" onclick="Wethaq.rejectSession()">رفض/تجاوز (مشرف)</button>
+            <button class="btn btn-primary supervisor-only" id="final-approve-btn" disabled onclick="Wethaq.finalApprove()">اعتماد التقرير النهائي</button>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-users">
+        <div class="page-head"><div><div class="page-title-row"><h1>إدارة المستخدمين</h1></div><p>إنشاء حسابات حقيقية للمعاينين والمشرفين، بدل الاعتماد على الحسابات التجريبية.</p></div></div>
+
+        <div class="card form-card">
+          <div class="form-grid">
+            <div class="field"><label>الاسم الكامل</label><input id="user-name" placeholder="مثال: أحمد الفهد"></div>
+            <div class="field"><label>البريد الإلكتروني</label><input id="user-email" type="email" placeholder="name@company.sa"></div>
+            <div class="field"><label>كلمة المرور المبدئية</label><input id="user-password" type="password" placeholder="8 أحرف على الأقل"></div>
+            <div class="field"><label>الدور</label>
+              <select id="user-role"><option value="inspector">معاين</option><option value="supervisor">مشرف</option></select>
+            </div>
+            <div class="field"><label>الفرع</label><select id="user-branch"><option value="">الفرع الافتراضي</option></select></div>
+          </div>
+          <p id="user-error" class="form-error hidden"></p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="user-submit-btn" onclick="Wethaq.createUser()">إنشاء الحساب</button>
+          </div>
+        </div>
+
+        <div class="card panel" style="margin-top:18px;">
+          <div class="panel-head"><h3>الحسابات الحالية</h3></div>
+          <div class="table-scroll"><table>
+            <thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>الدور</th><th>الفرع</th><th>آخر دخول</th><th>الحالة</th><th>الإجراء</th></tr></thead>
+            <tbody id="users-table-body">
+              <tr><td colspan="7" style="text-align:center;color:var(--muted);">جارِ التحميل...</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+      <section class="view" id="view-pricing">
+        <div class="page-head"><div><div class="page-title-row"><h1>كتالوج أسعار الإصلاح</h1></div><p>أسعار خاصة بالمركز تتقدم تلقائيًا على مراجع السوق العامة، مع حفظ المصدر وتاريخ التحقق لكل قاعدة.</p></div></div>
+
+        <div class="pricing-kpis">
+          <div class="card pricing-kpi"><span>قواعد الشركة</span><b id="pricing-company-count">0</b><small>الأعلى أولوية</small></div>
+          <div class="card pricing-kpi"><span>مراجع السوق</span><b id="pricing-market-count">0</b><small>للمقارنة فقط</small></div>
+          <div class="card pricing-kpi"><span>آخر تحديث</span><b id="pricing-last-update" style="font-size:15px;">—</b><small>بحسب الكتالوج</small></div>
+        </div>
+
+        <div class="card panel" style="margin-bottom:18px;">
+          <div class="panel-head"><div><h3>إضافة سعر خاص بالمركز</h3><p class="section-helper" style="margin:4px 0 0;">مثال: كامري 2022 · شمعة أمامية · كسر · سعر المورد + أجرة التركيب.</p></div><span class="pill pill-ok">خاص بالشركة</span></div>
+          <div class="form-grid pricing-form">
+            <div class="field"><label>الشركة المصنّعة</label><input id="price-manufacturer" placeholder="Toyota"></div>
+            <div class="field"><label>الموديل</label><input id="price-model" placeholder="Camry"></div>
+            <div class="field"><label>من سنة</label><input id="price-year-from" type="number" min="1900" max="2100" placeholder="2018"></div>
+            <div class="field"><label>إلى سنة</label><input id="price-year-to" type="number" min="1900" max="2100" placeholder="2022"></div>
+            <div class="field"><label>القطعة/الخدمة</label><select id="price-part-key"><option value="body_panel">هيكل/دهان</option><option value="front_headlamp">مصباح أمامي</option><option value="rear_lamp">مصباح خلفي</option><option value="windshield">زجاج أمامي</option><option value="side_glass">زجاج جانبي</option><option value="rear_glass">زجاج خلفي</option><option value="tire">إطار واحد</option><option value="panel_alignment">ضبط محاذاة</option><option value="exterior_part">قطعة خارجية</option></select></div>
+            <div class="field"><label>نوع الضرر</label><select id="price-damage-type"><option value="scratch">خدش</option><option value="dent">انبعاج</option><option value="crack">كسر/تشقق</option><option value="glass_shatter">زجاج مكسور</option><option value="lamp_broken">مصباح مكسور</option><option value="flat_tire">إطار تالف</option><option value="paint_mismatch">اختلاف دهان</option><option value="panel_gap_mismatch">عدم تطابق الفجوات</option><option value="rust">صدأ</option><option value="missing_part">قطعة مفقودة</option></select></div>
+            <div class="field"><label>الشدة</label><select id="price-severity"><option value="">أي شدة</option><option value="low">منخفضة</option><option value="medium">متوسطة</option><option value="high">عالية</option></select></div>
+            <div class="field"><label>مستوى الثقة بالمصدر</label><select id="price-confidence"><option value="high">عالٍ — عقد/مورد مباشر</option><option value="medium">متوسط — مصدر سوقي موثق</option><option value="low">منخفض — تقدير مؤقت</option></select></div>
+            <div class="field full"><label>الإجراء المقترح</label><input id="price-action" placeholder="استبدال المصباح الأمامي وفحص الضبط بعد التركيب"></div>
+            <div class="field"><label>سعر القطعة من</label><input id="price-part-min" type="number" min="0" value="0"></div>
+            <div class="field"><label>سعر القطعة إلى</label><input id="price-part-max" type="number" min="0" value="0"></div>
+            <div class="field"><label>أجرة الخدمة من</label><input id="price-labor-min" type="number" min="0" value="0"></div>
+            <div class="field"><label>أجرة الخدمة إلى</label><input id="price-labor-max" type="number" min="0" value="0"></div>
+            <div class="field"><label>مواد/دهان من</label><input id="price-materials-min" type="number" min="0" value="0"></div>
+            <div class="field"><label>مواد/دهان إلى</label><input id="price-materials-max" type="number" min="0" value="0"></div>
+            <div class="field"><label>اسم المصدر/المورد</label><input id="price-source-name" placeholder="مورد قطع / عقد ورشة"></div>
+            <div class="field"><label>رابط المرجع (اختياري)</label><input id="price-source-url" placeholder="https://..."></div>
+          </div>
+          <p id="pricing-error" class="form-error hidden"></p>
+          <div class="form-actions"><button class="btn btn-primary" id="pricing-submit-btn" onclick="Wethaq.createPriceRule()">حفظ قاعدة السعر</button></div>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-head"><div><h3>القواعد الحالية</h3><p class="section-helper" style="margin:4px 0 0;">مراجع السوق العامة للقراءة فقط. قاعدة الشركة المطابقة تُستخدم أولًا أثناء تحليل الضرر.</p></div></div>
+          <div class="table-scroll"><table class="pricing-table">
+            <thead><tr><th>النطاق</th><th>المركبة</th><th>القطعة/الضرر</th><th>تفصيل السعر</th><th>المصدر</th><th></th></tr></thead>
+            <tbody id="pricing-table-body"><tr><td colspan="6" class="empty-cell">جارِ التحميل...</td></tr></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-head"><div><div class="page-title-row"><h1>الهوية والإعدادات</h1></div><p>إعدادات نسخة وِثاق B2B المخصصة لشركات فحص المركبات والتكاملات التشغيلية.</p></div></div>
+
+        <div class="card panel" style="margin-bottom:18px;">
+          <div class="panel-head"><h3>إعدادات Wethaq Pilot</h3></div>
+          <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">نسخة تجريبية قابلة للتخصيص حسب احتياج الجهة قبل التوسع لجميع الفروع.</p>
+          <div class="settings-grid">
+            <div class="card swatch"><b>نطاق البداية</b><span>فرع واحد → قياس النتائج → توسع تدريجي</span></div>
+            <div class="card swatch"><b>التكامل</b><span>REST API جاهز للربط مع النظام الحالي</span></div>
+            <div class="card swatch"><b>Feedback الفاحص</b><span>صحيح · يحتاج تعديل · اكتشاف خاطئ</span></div>
+            <div class="card swatch"><b>نماذج التسعير</b><span>لكل فحص · شهري · لكل فرع · Enterprise</span></div>
+          </div>
+        </div>
+
+        <div class="card panel" style="margin-bottom:18px;">
+          <div class="panel-head"><h3>لوحة الألوان</h3></div>
+          <div class="settings-grid">
+            <div class="card swatch"><div class="chip" style="background:#0F3D2E"></div><b>أخضر أساسي — Green 800</b><span>#0F3D2E</span></div>
+            <div class="card swatch"><div class="chip" style="background:#2FA66A"></div><b>أخضر تفاعلي — Green 500</b><span>#2FA66A</span></div>
+            <div class="card swatch"><div class="chip" style="background:#C99A46"></div><b>ذهبي الختم — Gold 500</b><span>#C99A46</span></div>
+            <div class="card swatch"><div class="chip" style="background:#F5F7F5;border:1px solid var(--line);"></div><b>خلفية — Paper</b><span>#F5F7F5</span></div>
+            <div class="card swatch"><div class="chip" style="background:#0E1613"></div><b>نص أساسي — Ink</b><span>#0E1613</span></div>
+            <div class="card swatch"><div class="chip" style="background:#B9483B"></div><b>تنبيه/نزاع — Danger</b><span>#B9483B</span></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card panel">
+            <div class="panel-head"><h3>الخطوط</h3></div>
+            <p style="font-family:var(--font-display);font-size:22px;font-weight:800;margin-bottom:6px;">Almarai — للعناوين</p>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">خط عربي هندسي بارز، يُستخدم في العناوين والأرقام الكبيرة فقط.</p>
+            <p style="font-size:15px;margin-bottom:6px;">IBM Plex Sans Arabic — لنص الواجهة</p>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">خط واضح ومقروء لجميع نصوص الواجهة والبيانات.</p>
+            <p class="mono" style="font-size:14px;margin-bottom:6px;">IBM Plex Mono — للبيانات والتوثيق</p>
+            <p style="color:var(--muted);font-size:13px;">يُستخدم للأرقام، البصمات الرقمية، والأكواد — يعكس طابع "التوثيق الدقيق".</p>
+          </div>
+          <div class="card panel">
+            <div class="panel-head"><h3>ملاحظات التكامل القادم</h3></div>
+            <div class="checklist-side" style="padding:0;">
+              <div class="item"><div class="num">API</div><div class="txt"><b>ربط الخادم (FastAPI)</b><span>واجهة FastAPI فعلية ومهيأة للتكامل مع أنظمة شركة الفحص</span></div></div>
+              <div class="item"><div class="num">DB</div><div class="txt"><b>قاعدة البيانات</b><span>جاهزة لـSupabase PostgreSQL مع عزل الشركات والفروع</span></div></div>
+              <div class="item"><div class="num">AI</div><div class="txt"><b>نموذج CarDD</b><span>كشف وتصنيف تلقائي لست فئات ضرر</span></div></div>
+              <div class="item"><div class="num">SAR</div><div class="txt"><b>محرك التسعير</b><span>حسب المركبة والقطعة والضرر مع مصدر وتاريخ تحقق وقواعد خاصة بالمركز</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

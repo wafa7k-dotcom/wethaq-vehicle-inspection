@@ -1,0 +1,24 @@
+# بيئة ووقت التشغيل
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# قاعدة البيانات المحلية والصور المرفوعة (بيانات وقت التشغيل، مو كود)
+wethaq.db
+wethaq.db-journal
+uploads/
+
+# ملفات مؤقتة
+*.log
+.DS_Store
+
+# محررات
+.vscode/
+.idea/
+
+# أوزان النموذج: مدرّبة على CarDD (ترخيص مقيّد) فلا تُرفع
+*.pt
+*.db
+.venv/

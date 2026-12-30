@@ -1,0 +1,259 @@
+<!--
+  وِثاق — واجهة التقاط/رفع صور المعاينة
+
+  خيارين لإدخال الصورة:
+  1) "تصوير مباشر" — عبر كاميرا الجهاز (getUserMedia) — يضمن أن الصورة
+     حديثة فعلاً (مو صورة قديمة من المعرض)، وهذا مهم لمصداقية معاينة
+     التسليم تحديدًا.
+  2) "رفع من الاستديو/المعرض" — لحالات وجود صور احترافية جاهزة (مثلاً
+     مصوّر متخصص في مركز الفحص).
+
+  كلا المصدرين يمران بنفس بوابة الجودة على الخادم (/quality-check) قبل
+  قبول الصورة ضمن المعاينة — المصدر لا يعطي أي صورة "امتياز" على الأخرى.
+
+  ملاحظة: هذا ملف عرض توضيحي (vanilla JS بدون بناء/bundler) ليسهل
+  دمجه أو تحويله لمكوّن React داخل الموقع الحالي.
+-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>وِثاق — التقاط صورة المعاينة</title>
+<style>
+  :root {
+    --bg: #0f1115; --card: #171a21; --accent: #3b82f6;
+    --good: #22c55e; --bad: #ef4444; --text: #e5e7eb; --muted: #9ca3af;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", Tahoma, sans-serif; direction: rtl;
+  }
+  .card {
+    background: var(--card); border-radius: 16px; padding: 20px;
+    max-width: 520px; margin: 0 auto 16px; box-shadow: 0 4px 20px rgba(0,0,0,.3);
+  }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .options { display: flex; gap: 10px; margin-bottom: 16px; }
+  .opt-btn {
+    flex: 1; padding: 14px 8px; border-radius: 12px; border: 2px solid #2a2f3a;
+    background: #1b1f28; color: var(--text); font-size: 14px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    transition: border-color .15s;
+  }
+  .opt-btn.active { border-color: var(--accent); }
+  .opt-btn span.icon { font-size: 22px; }
+  video, canvas, img.preview {
+    width: 100%; border-radius: 12px; background: #000; display: none;
+  }
+  .shoot-row { display: flex; gap: 10px; margin-top: 10px; }
+  button.primary {
+    flex: 1; padding: 12px; border: none; border-radius: 10px;
+    background: var(--accent); color: white; font-size: 14px; cursor: pointer;
+  }
+  button.primary:disabled { opacity: .4; cursor: not-allowed; }
+  .checks { margin-top: 14px; }
+  .check-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 13px;
+    background: #1b1f28;
+  }
+  .check-row .dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-left: 8px;
+  }
+  .dot.pass { background: var(--good); }
+  .dot.fail { background: var(--bad); }
+  .verdict {
+    margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 14px; text-align: center;
+  }
+  .verdict.accept { background: rgba(34,197,94,.15); color: var(--good); }
+  .verdict.reject { background: rgba(239,68,68,.15); color: var(--bad); }
+  select {
+    width: 100%; padding: 10px; border-radius: 8px; background: #1b1f28;
+    color: var(--text); border: 1px solid #2a2f3a; margin-bottom: 12px;
+  }
+  label.small { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>📸 التقاط صورة المعاينة</h1>
+  <div class="sub">اختاري طريقة إدخال الصورة — كلاهما يمر بنفس فحوصات الجودة</div>
+
+  <label class="small">زاوية التصوير</label>
+  <select id="angleSelect">
+    <option value="front">أمامية</option>
+    <option value="rear">خلفية</option>
+    <option value="left_side">جانب أيسر</option>
+    <option value="right_side">جانب أيمن</option>
+    <option value="front_left_45">أمامية يسار 45°</option>
+    <option value="front_right_45">أمامية يمين 45°</option>
+    <option value="rear_left_45">خلفية يسار 45°</option>
+    <option value="rear_right_45">خلفية يمين 45°</option>
+  </select>
+
+  <div class="options">
+    <button class="opt-btn active" id="btnCameraMode">
+      <span class="icon">📷</span> تصوير مباشر بالكاميرا
+    </button>
+    <button class="opt-btn" id="btnUploadMode">
+      <span class="icon">🖼️</span> رفع من الاستديو / المعرض
+    </button>
+  </div>
+
+  <video id="video" autoplay playsinline></video>
+  <canvas id="canvas"></canvas>
+  <img id="previewImg" class="preview" alt="preview">
+  <input type="file" id="fileInput" accept="image/*" style="display:none">
+
+  <div class="shoot-row">
+    <button class="primary" id="shootBtn">📸 التقاط الصورة</button>
+  </div>
+
+  <div class="checks" id="checksBox" style="display:none"></div>
+  <div class="verdict" id="verdictBox" style="display:none"></div>
+</div>
+
+<script>
+const API_BASE = "http://localhost:8000"; // عدّليه لعنوان الـ backend الفعلي
+
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const previewImg = document.getElementById("previewImg");
+const fileInput = document.getElementById("fileInput");
+const shootBtn = document.getElementById("shootBtn");
+const checksBox = document.getElementById("checksBox");
+const verdictBox = document.getElementById("verdictBox");
+const angleSelect = document.getElementById("angleSelect");
+const btnCameraMode = document.getElementById("btnCameraMode");
+const btnUploadMode = document.getElementById("btnUploadMode");
+
+let mode = "camera"; // "camera" | "upload"
+let stream = null;
+let lastImageDataUrl = null;
+
+async function startCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    video.srcObject = stream;
+    video.style.display = "block";
+    canvas.style.display = "none";
+    previewImg.style.display = "none";
+    shootBtn.textContent = "📸 التقاط الصورة";
+  } catch (err) {
+    alert("تعذّر الوصول للكاميرا — تأكدي من إعطاء الإذن، أو استخدمي خيار الرفع.");
+  }
+}
+
+function stopCamera() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  btnCameraMode.classList.toggle("active", mode === "camera");
+  btnUploadMode.classList.toggle("active", mode === "upload");
+  checksBox.style.display = "none";
+  verdictBox.style.display = "none";
+
+  if (mode === "camera") {
+    fileInput.value = "";
+    startCamera();
+    shootBtn.textContent = "📸 التقاط الصورة";
+  } else {
+    stopCamera();
+    video.style.display = "none";
+    canvas.style.display = "none";
+    previewImg.style.display = "none";
+    shootBtn.textContent = "🖼️ اختيار صورة من الجهاز";
+  }
+}
+
+btnCameraMode.onclick = () => setMode("camera");
+btnUploadMode.onclick = () => setMode("upload");
+
+shootBtn.onclick = () => {
+  if (mode === "camera") {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+    lastImageDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+    previewImg.src = lastImageDataUrl;
+    previewImg.style.display = "block";
+    video.style.display = "none";
+    runQualityCheck(lastImageDataUrl, "camera");
+  } else {
+    fileInput.click();
+  }
+};
+
+fileInput.onchange = () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    lastImageDataUrl = e.target.result;
+    previewImg.src = lastImageDataUrl;
+    previewImg.style.display = "block";
+    runQualityCheck(lastImageDataUrl, "upload");
+  };
+  reader.readAsDataURL(file);
+};
+
+async function runQualityCheck(imageDataUrl, source) {
+  checksBox.innerHTML = "<div class='check-row'>جارِ فحص جودة الصورة...</div>";
+  checksBox.style.display = "block";
+  verdictBox.style.display = "none";
+
+  try {
+    const res = await fetch(`${API_BASE}/quality-check`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        image_base64: imageDataUrl,
+        source: source,
+        angle: angleSelect.value,
+      }),
+    });
+    const data = await res.json();
+    renderChecks(data);
+  } catch (err) {
+    checksBox.innerHTML = "<div class='check-row'>تعذّر الاتصال بخادم الفحص — تأكدي من تشغيل الـ backend.</div>";
+  }
+}
+
+const CHECK_LABELS_AR = {
+  resolution: "الدقة", blur: "الوضوح", brightness: "الإضاءة", framing: "إطار السيارة",
+};
+
+function renderChecks(data) {
+  checksBox.innerHTML = "";
+  data.checks.forEach(c => {
+    const row = document.createElement("div");
+    row.className = "check-row";
+    row.innerHTML = `
+      <span>${c.message_ar}</span>
+      <span style="display:flex;align-items:center;">
+        ${CHECK_LABELS_AR[c.name] || c.name}
+        <span class="dot ${c.passed ? "pass" : "fail"}"></span>
+      </span>`;
+    checksBox.appendChild(row);
+  });
+
+  verdictBox.style.display = "block";
+  if (data.accepted) {
+    verdictBox.className = "verdict accept";
+    verdictBox.textContent = "✅ الصورة مقبولة — يمكن المتابعة للزاوية التالية.";
+  } else {
+    verdictBox.className = "verdict reject";
+    verdictBox.textContent = "⚠️ الصورة لا تحقق شروط الجودة — يرجى إعادة الالتقاط.";
+  }
+}
+
+// بدء الوضع الافتراضي
+setMode("camera");
+</script>
+</body>
+</html>

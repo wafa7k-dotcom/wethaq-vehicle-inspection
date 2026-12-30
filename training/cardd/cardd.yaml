@@ -1,0 +1,14 @@
+# cardd.yaml — يطابق تمامًا بطاقة البيانات الرسمية لمجموعة
+# "CarDD with YOLO Annotations (Images + Labels)" على Kaggle
+# (gabrielfcarvalho/cardd-with-yolo-annotations-images-labels)
+#
+# استخدميه كما هو داخل Kaggle Notebook بعد إرفاق الداتاسيت من يمين
+# الشاشة (Add Input -> ابحثي عن اسم الداتاسيت -> Add) - المسارات أدناه
+# تطابق تلقائيًا كيف Kaggle يركّب الداتاسيت تحت /kaggle/input/.
+
+train: /kaggle/input/cardd-with-yolo-annotations-images-labels/train/images
+val: /kaggle/input/cardd-with-yolo-annotations-images-labels/val/images
+test: /kaggle/input/cardd-with-yolo-annotations-images-labels/test/images
+
+nc: 6
+names: ['dent', 'scratch', 'crack', 'glass shatter', 'lamp broken', 'tire flat']
